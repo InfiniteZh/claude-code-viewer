@@ -21,7 +21,6 @@ const StopHookSummaryEntrySchema = BaseEntrySchema.extend({
   subtype: z.literal("stop_hook_summary"),
   toolUseID: z.string(),
   level: z.enum(["info", "suggestion"]),
-  slug: z.string().optional(),
   hookCount: z.number(),
   hookInfos: z.array(HookInfoSchema),
   hookErrors: z.array(z.unknown()),
@@ -43,7 +42,6 @@ const TurnDurationEntrySchema = BaseEntrySchema.extend({
   type: z.literal("system"),
   subtype: z.literal("turn_duration"),
   durationMs: z.number(),
-  slug: z.string().optional(),
 });
 
 // Compact boundary entry (new format from Claude Code)
@@ -52,7 +50,6 @@ const CompactBoundaryEntrySchema = BaseEntrySchema.extend({
   subtype: z.literal("compact_boundary"),
   content: z.string(),
   level: z.enum(["info"]),
-  slug: z.string().optional(),
   logicalParentUuid: z.string().optional(),
   compactMetadata: z
     .object({
